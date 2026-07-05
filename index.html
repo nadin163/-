@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)file:///Users/nadiyalutsiuk/Desktop/generator-ideas-post.html -->
+<html lang="uk"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Генератор ідей для посту/сторіс</title>
+<style>
+  :root{
+    --bg1:#6d28d9;
+    --bg2:#db2777;
+    --card:#ffffff;
+    --ink:#1f1330;
+    --muted:#6b6178;
+    --accent:#7c3aed;
+    --ring: rgba(124,58,237,.25);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(1100px 600px at 10% -10%, #a855f7 0%, transparent 60%),
+      radial-gradient(1000px 700px at 110% 10%, #ec4899 0%, transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2));
+    min-height:100vh;
+    color:var(--ink);
+    padding: 32px 16px 64px;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+  header{text-align:center;color:#fff;margin-bottom:28px;}
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.18);
+    padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;
+    letter-spacing:.3px;margin-bottom:14px;backdrop-filter:blur(6px);
+  }
+  header h1{font-size:clamp(24px,4vw,36px);margin:0 0 8px;}
+  header p{margin:0;color:rgba(255,255,255,.85);font-size:15px;}
+
+  .panel{
+    background:var(--card);
+    border-radius:20px;
+    padding:24px;
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
+    margin-bottom:28px;
+  }
+  .row{display:flex;gap:14px;flex-wrap:wrap;}
+  .field{flex:1 1 240px;display:flex;flex-direction:column;gap:6px;}
+  label{font-size:13px;font-weight:700;color:var(--muted);}
+  input[type=text], select{
+    width:100%;padding:13px 14px;border-radius:12px;
+    border:2px solid #ece7f5;font-size:15px;color:var(--ink);
+    background:#faf9fd;outline:none;transition:.15s;
+  }
+  input[type=text]:focus, select:focus{
+    border-color:var(--accent);box-shadow:0 0 0 4px var(--ring);background:#fff;
+  }
+  .actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;}
+  button{
+    cursor:pointer;border:none;border-radius:12px;font-weight:700;font-size:15px;
+    padding:13px 22px;transition:.15s;
+  }
+  #generateBtn{
+    background:linear-gradient(135deg,var(--accent),#db2777);color:#fff;flex:1 1 200px;
+    box-shadow:0 10px 24px rgba(124,58,237,.35);
+  }
+  #generateBtn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(124,58,237,.45);}
+  #generateBtn:active{transform:translateY(0);}
+  .secondary{
+    background:#f1edfa;color:var(--accent);
+  }
+  .secondary:hover{background:#e6ddf7;}
+  .secondary:disabled{opacity:.45;cursor:not-allowed;}
+
+  #results{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:16px;
+  }
+  .idea-card{
+    background:var(--card);border-radius:16px;padding:18px;
+    box-shadow:0 10px 26px rgba(0,0,0,.14);
+    display:flex;flex-direction:column;gap:10px;
+    animation:pop .35s ease backwards;
+  }
+  @keyframes pop{
+    from{opacity:0;transform:translateY(10px) scale(.97);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .idea-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .num{
+    width:26px;height:26px;border-radius:50%;background:#f1edfa;color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;
+  }
+  .format-tag{
+    font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;color:#fff;
+  }
+  .fmt-Пост{background:#7c3aed;}
+  .fmt-Сторіс{background:#db2777;}
+  .fmt-Reels{background:#ea580c;}
+  .fmt-Карусель{background:#0891b2;}
+
+  .idea-text{font-size:14.5px;line-height:1.5;color:var(--ink);flex:1;}
+  .copy-btn{
+    align-self:flex-start;background:transparent;color:var(--muted);
+    border:1.5px solid #ece7f5;padding:6px 12px;font-size:12.5px;font-weight:700;border-radius:9px;
+  }
+  .copy-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .copy-btn.copied{border-color:#16a34a;color:#16a34a;}
+
+  .empty{
+    color:rgba(255,255,255,.9);text-align:center;padding:30px 10px;font-size:15px;
+  }
+  footer{text-align:center;color:rgba(255,255,255,.7);font-size:12.5px;margin-top:30px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">✨ Безкоштовно · без реєстрації</span>
+    <h1>Генератор ідей для посту / сторіс</h1>
+    <p>Вкажи нішу і ціль — отримай 6 готових ідей для контенту</p>
+  </header>
+
+  <div class="panel">
+    <div class="row">
+      <div class="field">
+        <label for="nicheSelect">Ніша / сфера бізнесу</label>
+        <select id="nicheSelect">
+          <option value="кав&#39;ярня">Кав'ярня / кафе</option>
+          <option value="ресторан">Ресторан</option>
+          <option value="фітнес-тренер">Фітнес-тренер / зал</option>
+          <option value="салон краси">Салон краси / косметолог</option>
+          <option value="перукар">Перукар / барбершоп</option>
+          <option value="нігтьовий сервіс">Нігтьовий сервіс (манікюр)</option>
+          <option value="флорист">Флорист</option>
+          <option value="юрист">Юрист</option>
+          <option value="стоматологія">Стоматологія</option>
+          <option value="психолог">Психолог</option>
+          <option value="магазин одягу">Магазин одягу</option>
+          <option value="доставка їжі">Доставка їжі</option>
+          <option value="репетитор">Репетитор / онлайн-школа</option>
+          <option value="автосервіс">Автосервіс</option>
+          <option value="ремонт та будівництво">Ремонт та будівництво</option>
+          <option value="ветеринарна клініка">Ветеринарна клініка</option>
+          <option value="тату-майстер">Тату-майстер</option>
+          <option value="фотограф">Фотограф</option>
+          <option value="SMM-агентство">SMM / маркетингове агентство</option>
+          <option value="handmade-майстерня">Handmade / рукоділля</option>
+          <option value="зоомагазин">Зоомагазин</option>
+          <option value="other">Інше (вписати свою нішу)</option>
+        </select>
+        <input type="text" id="nicheCustom" placeholder="Впишіть свою нішу, напр. студія танців" style="display:none;margin-top:8px;">
+      </div>
+      <div class="field">
+        <label for="goal">Ціль публікації</label>
+        <select id="goal">
+          <option value="sales">Продажі та конверсії</option>
+          <option value="awareness">Впізнаваність бренду</option>
+          <option value="engagement">Залучення (лайки, коментарі)</option>
+          <option value="trust">Довіра та експертність</option>
+          <option value="traffic">Трафік на сайт/профіль</option>
+          <option value="loyalty">Лояльність та ком'юніті</option>
+          <option value="launch">Запуск нового продукту</option>
+          <option value="fun">Розвага та вірусність</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="generateBtn">Згенерувати 6 ідей</button>
+      <button id="regenBtn" class="secondary">🔄 Ще 6 варіантів</button>
+      <button id="copyAllBtn" class="secondary">📋 Скопіювати всі</button>
+    </div>
+  </div>
+
+  <div id="results"><div class="idea-card" style="animation-delay: 0s;">
+      <div class="idea-top">
+        <span class="num">1</span>
+        <span class="format-tag fmt-Сторіс">Сторіс</span>
+      </div>
+      <div class="idea-text">Влаштуйте гру «Хто краще знає» серед команди на тему вашої ніші.</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    </div><div class="idea-card" style="animation-delay: 0.05s;">
+      <div class="idea-top">
+        <span class="num">2</span>
+        <span class="format-tag fmt-Сторіс">Сторіс</span>
+      </div>
+      <div class="idea-text">Влаштуйте вікторину на кмітливість з призом за правильну відповідь.</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    </div><div class="idea-card" style="animation-delay: 0.1s;">
+      <div class="idea-top">
+        <span class="num">3</span>
+        <span class="format-tag fmt-Пост">Пост</span>
+      </div>
+      <div class="idea-text">Опублікуйте мем, адаптований під вашу нішу, з підписом-жартом.</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    </div><div class="idea-card" style="animation-delay: 0.15s;">
+      <div class="idea-top">
+        <span class="num">4</span>
+        <span class="format-tag fmt-Reels">Reels</span>
+      </div>
+      <div class="idea-text">Зробіть відео-пародію на популярний фільм чи серіал через призму вашої ніші.</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    </div><div class="idea-card" style="animation-delay: 0.2s;">
+      <div class="idea-top">
+        <span class="num">5</span>
+        <span class="format-tag fmt-Карусель">Карусель</span>
+      </div>
+      <div class="idea-text">«Найсмішніші моменти роботи в «магазин одягу»» — легкий розважальний контент.</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    </div><div class="idea-card" style="animation-delay: 0.25s;">
+      <div class="idea-top">
+        <span class="num">6</span>
+        <span class="format-tag fmt-Пост">Пост</span>
+      </div>
+      <div class="idea-text">Поділіться забавним фактом або курйозом зі своєї сфери.</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    </div></div>
+  <div id="emptyState" class="empty" style="display: none;">Заповни поля вище й натисни «Згенерувати 6 ідей» 👆</div>
+
+  <footer>Ідеї генеруються локально у браузері — без API та без обмежень за кількістю запитів.</footer>
+</div>
+
+<script>
+const TEMPLATES = {
+  sales: [
+    ["Пост","Розкажіть історію одного клієнта: яку проблему з «{niche}» він мав і як ви її вирішили — додайте заклик записатися чи купити."],
+    ["Карусель","Зробіть карусель «До / Після» — покажіть результат роботи у сфері «{niche}» на 5–6 слайдах з ціною наприкінці."],
+    ["Сторіс","Запустіть лічильник днів до акції на «{niche}» зі стікером-таймером і кнопкою «Дізнатися більше»."],
+    ["Reels","Зніміть відео «3 причини обрати саме нас у «{niche}»» з чітким закликом до дії в кінці."],
+    ["Пост","Опублікуйте порівняльну таблицю «Робити самому vs звернутись до нас» для «{niche}»."],
+    ["Сторіс","Проведіть флеш-розпродаж на 24 години з опитуванням «Встигнеш скористатися?»."],
+    ["Карусель","Розберіть 3 частих заперечення клієнтів щодо «{niche}» і закрийте кожне на окремому слайді."],
+    ["Пост","Покажіть пакет послуг з вигодою у грошах — «Купуй два, третє в подарунок»."],
+    ["Reels","Зробіть демонстрацію продукту в дії за 15 секунд з посиланням у біо."],
+    ["Сторіс","Стікер-опитування «Що для тебе важливіше: ціна чи якість?», а в наступному сторіс — рішення."],
+    ["Пост","Опублікуйте відгук клієнта у форматі скріншоту переписки з коротким коментарем."],
+    ["Карусель","«5 сигналів, що вам час звернутися до «{niche}»» — із закликом до дії на останньому слайді."],
+    ["Reels","Зніміть швидкий FAQ-ролик: 3 найпопулярніші питання перед покупкою."],
+    ["Пост","Запустіть обмежену пропозицію «Тільки для перших 10 клієнтів» з дедлайном."],
+    ["Сторіс","Покажіть закулісся підготовки замовлення — це підвищує довіру і підштовхує до покупки."],
+    ["Карусель","Розкладіть по слайдах, що саме входить у вартість — покажіть цінність, а не тільки ціну."]
+  ],
+  awareness: [
+    ["Reels","Зніміть відео «Один день з життя» у сфері «{niche}» — покажіть процес зсередини."],
+    ["Карусель","«5 фактів, про які ви не знали про «{niche}»» — легкий освітній контент."],
+    ["Пост","Розкажіть свою історію: чому ви почали займатися «{niche}»."],
+    ["Сторіс","Проведіть опитування «Чи знали ви, що...» з цікавим фактом про вашу нішу."],
+    ["Reels","Створіть коротке відео-знайомство з собою чи командою за 30 секунд."],
+    ["Карусель","Покажіть цінності та стиль бренду в естетичному форматі «Про нас»."],
+    ["Пост","Опублікуйте кілька ключових цифр вашого бізнесу — досвід, клієнти, проєкти."],
+    ["Сторіс","Використайте стікер-вікторину про вашу нішу з правильною відповіддю у наступному слайді."],
+    ["Reels","Зробіть відео під популярний тренд-звук, адаптувавши його під тему «{niche}»."],
+    ["Пост","Розкажіть міф і факт про «{niche}» — розвінчайте поширене хибне уявлення."],
+    ["Карусель","«Як усе починалося» — покажіть еволюцію вашого бренду в 4–5 фото."],
+    ["Сторіс","Влаштуйте сесію запитань «Запитай мене про «{niche}»» зі стікером питань."],
+    ["Reels","Зніміть таймлапс робочого процесу від початку до готового результату."],
+    ["Пост","Поділіться принципом чи цитатою, якою керуєтесь у роботі."],
+    ["Карусель","Порівняйте «Раніше vs Зараз» у вашій ніші — покажіть тренди, що змінилися."],
+    ["Сторіс","Репост згадки чи тегу від клієнта з подякою — підсилює впізнаваність і довіру."]
+  ],
+  engagement: [
+    ["Сторіс","Стікер-опитування «А ви стикались із цим?» на тему «{niche}»."],
+    ["Пост","Задайте провокаційне питання аудиторії: «Що важливіше — швидкість чи якість у «{niche}»?»"],
+    ["Карусель","«Тест: наскільки добре ви розбираєтесь у «{niche}»?» — 5 запитань з відповідями наприкінці."],
+    ["Reels","Створіть відео «Правда чи міф» про 3 твердження з вашої ніші."],
+    ["Сторіс","Запустіть стікер-слайдер з питанням «Наскільки тобі актуально це зараз?»."],
+    ["Пост","Попросіть підписників поділитися своїм досвідом у коментарях на задану тему."],
+    ["Карусель","«Обери свій варіант» — покажіть 2–3 опції та попросіть проголосувати в коментарях."],
+    ["Сторіс","Влаштуйте гру «Правда чи дія», адаптовану під тему «{niche}»."],
+    ["Reels","Зробіть челендж або дует-відео, яке запрошує до взаємодії."],
+    ["Пост","Опублікуйте суперечливу думку і попросіть аудиторію погодитись чи заперечити."],
+    ["Карусель","«Знайди відмінність» — легка гра на уважність, пов'язана з вашою нішею."],
+    ["Сторіс","Запитайте «Що б ви хотіли побачити в наступному пості?» — залучіть до планування контенту."],
+    ["Reels","Зробіть відео-реакцію на трендову тему чи новину у сфері «{niche}»."],
+    ["Пост","Влаштуйте міні-конкурс: «Вгадай і виграй консультацію або знижку»."],
+    ["Карусель","Розберіть частий коментар чи питання від підписників у форматі відповіді на слайдах."],
+    ["Сторіс","Стікер «Питання» — влаштуйте швидку сесію «запитай що завгодно»."]
+  ],
+  trust: [
+    ["Пост","Поділіться реальним кейсом з цифрами: що було на старті, що на фініші."],
+    ["Карусель","Покажіть свою кваліфікацію, сертифікати та досвід у «{niche}»."],
+    ["Reels","Зніміть відео, де чесно й детально відповідаєте на найскладніше питання клієнтів."],
+    ["Сторіс","Опублікуйте скріншот відгуку з поясненням, як саме ви допомогли клієнту."],
+    ["Пост","Розберіть типову помилку новачків у «{niche}» і поясніть, як її уникнути."],
+    ["Карусель","«5 запитань, які варто поставити перед тим, як обрати спеціаліста в «{niche}»»."],
+    ["Reels","Покажіть процес роботи «за лаштунками» — прозорість підвищує довіру."],
+    ["Сторіс","Проведіть пряму трансляцію з відповідями на питання підписників."],
+    ["Пост","Опублікуйте порівняння «Міф vs Реальність» щодо вашої ніші."],
+    ["Карусель","Розкладіть по кроках, як саме проходить робота з вами — від заявки до результату."],
+    ["Reels","Дайте короткий експертний лайфхак, який можна застосувати вже сьогодні."],
+    ["Сторіс","Покажіть «до і після» реального клієнта з його дозволу і коротким коментарем."],
+    ["Пост","Розкажіть про складний випадок і як ви з нього вийшли — це людяно і викликає довіру."],
+    ["Карусель","«Що входить у гарантію / сервіс» — покажіть прозорі умови співпраці."],
+    ["Reels","Дайте відповідь на питання «Чи варто робити це самому, чи звертатись до фахівця?»."],
+    ["Сторіс","Публікуйте регулярну рубрику «Питання дня» з експертною відповіддю."]
+  ],
+  traffic: [
+    ["Пост","Додайте в підпис «Повна інформація за посиланням у шапці профілю» з інтригуючим анонсом."],
+    ["Карусель","Дайте частину корисного контенту в пості, а повний гайд чи чек-лист — за посиланням."],
+    ["Сторіс","Використайте стікер-посилання «Дізнатись більше» з коротким тизером."],
+    ["Reels","Покажіть тільки частину результату і додайте «Повне відео — за посиланням у біо»."],
+    ["Пост","Опублікуйте «топ-5» список і напишіть «Детальніше про кожен пункт — на сайті»."],
+    ["Карусель","Зробіть слайд-тизер нової статті в блозі із закликом перейти по посиланню."],
+    ["Сторіс","Виставте опитування, а повний розбір результатів відправте на сайт чи в директ."],
+    ["Reels","Створіть коротке відео-анонс акції з фразою «Всі деталі — за посиланням»."],
+    ["Пост","Розіграйте приз, умовою якого є перехід на сайт чи реєстрація."],
+    ["Карусель","«Порівняння 3 варіантів» — і запросіть перейти на сайт для повного розбору."],
+    ["Сторіс","Публікуйте щоденну рубрику з посиланням на корисний ресурс чи каталог."],
+    ["Reels","Зробіть відео-огляд і додайте «Посилання на все, що показано, — у біо»."],
+    ["Пост","Анонсуйте вебінар чи подію з посиланням на реєстрацію."],
+    ["Карусель","Покажіть відгуки клієнтів із закликом «Записатись можна за посиланням у профілі»."],
+    ["Сторіс","Стікер «Питання» — збирайте заявки і надсилайте посилання в директ."],
+    ["Reels","Розкажіть коротку історію успіху і додайте «Хочеш так само? Посилання у біо»."]
+  ],
+  loyalty: [
+    ["Сторіс","Подякуйте підписникам за підтримку і поділіться закулісною новиною."],
+    ["Пост","Запустіть програму лояльності або бонус для постійних клієнтів «{niche}»."],
+    ["Карусель","Покажіть історію клієнта, який повертається до вас знову і знову."],
+    ["Reels","Зробіть відео-подяку з іменами постійних клієнтів (за їхньою згодою)."],
+    ["Сторіс","Влаштуйте ексклюзивну пропозицію тільки для підписників у сторіс."],
+    ["Пост","Поділіться контентом «за лаштунками», яким ділитесь тільки з близькою аудиторією."],
+    ["Карусель","«Що нового цього місяця» — тримайте підписників в курсі оновлень."],
+    ["Reels","Запросіть підписників взяти участь у створенні наступного продукту через голосування."],
+    ["Сторіс","Влаштуйте день подяки з подарунками для перших, хто відповість."],
+    ["Пост","Розкажіть історію одного лояльного клієнта і подякуйте йому публічно."],
+    ["Карусель","Покажіть, як змінився ваш продукт завдяки відгукам клієнтів."],
+    ["Reels","Зробіть тепле відео «Наші клієнти в цифрах і фактах»."],
+    ["Сторіс","Влаштуйте регулярну рубрику «Питання від підписників» з відповідями."],
+    ["Пост","Запросіть підписників у закритий чат чи спільноту для постійних клієнтів."],
+    ["Карусель","Розкажіть про плани на майбутнє і подякуйте за те, що йдуть з вами."],
+    ["Сторіс","Влаштуйте флешбек «Рік тому і зараз» — покажіть шлях разом з аудиторією."]
+  ],
+  launch: [
+    ["Сторіс","Запустіть зворотний відлік до запуску нового продукту «{niche}»."],
+    ["Пост","Зробіть тизер-анонс: покажіть силует чи деталь нового продукту без повного розкриття."],
+    ["Карусель","«Що вас чекає» — розкладіть переваги нового продукту по слайдах."],
+    ["Reels","Зніміть тизер із фразою «Скоро щось нове...»."],
+    ["Сторіс","Влаштуйте голосування «Яка назва чи колір подобається більше?»."],
+    ["Пост","Опублікуйте офіційний анонс з датою запуску і закликом «Зберегти пост, щоб не пропустити»."],
+    ["Карусель","Покажіть процес розробки чи тестування продукту до релізу."],
+    ["Reels","Зробіть відео «Розпаковка» нового продукту вперше."],
+    ["Сторіс","Проведіть ексклюзивний прев'ю для підписників за 24 години до релізу."],
+    ["Пост","Розкажіть історію, чому ви створили саме цей продукт чи послугу."],
+    ["Карусель","«5 причин чекати на цей запуск» з візуалами."],
+    ["Reels","Зробіть коротке відео з реакцією команди на завершення розробки."],
+    ["Сторіс","Стікер зі зворотним відліком і кнопкою «Нагадати мені»."],
+    ["Пост","Опублікуйте early-bird пропозицію для тих, хто купить у перші 24 години."],
+    ["Карусель","Порівняйте новий продукт з попередньою версією чи конкурентами."],
+    ["Reels","Зніміть відео в момент запуску — покажіть живі емоції команди."]
+  ],
+  fun: [
+    ["Reels","Зробіть смішне відео-мем на тему типового дня у «{niche}»."],
+    ["Сторіс","Влаштуйте гру «Хто краще знає» серед команди на тему вашої ніші."],
+    ["Карусель","«Найсмішніші моменти роботи в «{niche}»» — легкий розважальний контент."],
+    ["Пост","Опублікуйте мем, адаптований під вашу нішу, з підписом-жартом."],
+    ["Reels","Зніміть трендовий скетч, обіграний через тему вашого бізнесу."],
+    ["Сторіс","Влаштуйте вікторину на кмітливість з призом за правильну відповідь."],
+    ["Карусель","«Очікування vs Реальність» у роботі з «{niche}» — з гумором."],
+    ["Reels","Зробіть відео-пародію на популярний фільм чи серіал через призму вашої ніші."],
+    ["Сторіс","Опублікуйте кумедний невдалий дубль зі зйомок контенту."],
+    ["Пост","Розкажіть смішну історію з практики (без імен клієнтів)."],
+    ["Карусель","«Типи клієнтів у «{niche}»» — легкий жартівливий портрет 4–5 типажів."],
+    ["Reels","Зніміть відео «Очікування клієнта vs Реальність надання послуги»."],
+    ["Сторіс","Влаштуйте флеш-опитування «Що смішніше?» з двома варіантами відповідей."],
+    ["Пост","Поділіться забавним фактом або курйозом зі своєї сфери."],
+    ["Карусель","Зробіть жартівливий тест «Який ти клієнт «{niche}»?»."],
+    ["Reels","Зніміть відео під популярний звук, обігравши робочі будні."]
+  ]
+};
+
+const nicheSelect = document.getElementById('nicheSelect');
+const nicheCustom = document.getElementById('nicheCustom');
+const goalSelect = document.getElementById('goal');
+const generateBtn = document.getElementById('generateBtn');
+const regenBtn = document.getElementById('regenBtn');
+const copyAllBtn = document.getElementById('copyAllBtn');
+const results = document.getElementById('results');
+const emptyState = document.getElementById('emptyState');
+
+let lastGoal = null;
+let lastIdeas = [];
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function pickIdeas(goal){
+  const pool = TEMPLATES[goal];
+  return shuffle(pool).slice(0,6);
+}
+
+function render(niche, ideas){
+  results.innerHTML = '';
+  emptyState.style.display = 'none';
+  ideas.forEach(([format, text], i) => {
+    const filled = text.split('{niche}').join(niche || 'вашій ніші');
+    const card = document.createElement('div');
+    card.className = 'idea-card';
+    card.style.animationDelay = (i*0.05)+'s';
+    card.innerHTML = `
+      <div class="idea-top">
+        <span class="num">${i+1}</span>
+        <span class="format-tag fmt-${format}">${format}</span>
+      </div>
+      <div class="idea-text">${filled}</div>
+      <button class="copy-btn">📋 Копіювати</button>
+    `;
+    card.querySelector('.copy-btn').addEventListener('click', (e) => {
+      navigator.clipboard.writeText(filled).then(() => {
+        const btn = e.currentTarget;
+        btn.textContent = '✓ Скопійовано';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '📋 Копіювати'; btn.classList.remove('copied'); }, 1500);
+      });
+    });
+    results.appendChild(card);
+  });
+}
+
+function getNiche(){
+  return nicheSelect.value === 'other' ? nicheCustom.value.trim() : nicheSelect.value;
+}
+
+nicheSelect.addEventListener('change', () => {
+  const isOther = nicheSelect.value === 'other';
+  nicheCustom.style.display = isOther ? 'block' : 'none';
+  if(isOther) nicheCustom.focus();
+});
+
+function generate(){
+  const niche = getNiche();
+  const goal = goalSelect.value;
+  lastGoal = goal;
+  lastIdeas = pickIdeas(goal);
+  render(niche, lastIdeas);
+  regenBtn.disabled = false;
+  copyAllBtn.disabled = false;
+}
+
+generateBtn.addEventListener('click', generate);
+
+regenBtn.addEventListener('click', () => {
+  if(!lastGoal) return;
+  const niche = getNiche();
+  lastIdeas = pickIdeas(lastGoal);
+  render(niche, lastIdeas);
+});
+
+copyAllBtn.addEventListener('click', () => {
+  const niche = getNiche();
+  const text = lastIdeas.map(([format, t], i) => `${i+1}. [${format}] ${t.split('{niche}').join(niche || 'вашій ніші')}`).join('\n\n');
+  navigator.clipboard.writeText(text).then(() => {
+    const original = copyAllBtn.textContent;
+    copyAllBtn.textContent = '✓ Скопійовано всі';
+    setTimeout(() => { copyAllBtn.textContent = original; }, 1500);
+  });
+});
+
+nicheCustom.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter') generate();
+});
+</script>
+
+
+</body></html>
